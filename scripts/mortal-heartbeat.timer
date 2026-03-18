@@ -1,0 +1,20 @@
+[Unit]
+Description=Mortal Agent - Heartbeat Timer
+Documentation=https://github.com/your-repo/mortal-agent
+Requires=mortal-agent-brain.service
+
+# Triggers The Body to wake up every N minutes
+# The Brain (llama.cpp) stays running with model loaded
+
+[Timer]
+# Run every 5 minutes (adjust as needed)
+OnCalendar=*:0/5
+
+# Run on boot after 1 minute (gives Brain time to load model)
+OnBootSec=1min
+
+# Random delay to prevent exact timing patterns
+RandomizedDelaySec=30
+
+[Install]
+WantedBy=timers.target

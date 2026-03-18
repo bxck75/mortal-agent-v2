@@ -1,0 +1,35 @@
+[Unit]
+Description=Mortal Agent - Telegram Bot Interface
+Documentation=https://github.com/your-repo/mortal-agent
+After=network.target
+
+# The Telegram bot runs persistently
+# It provides the remote control interface for the mortal agent
+
+[Service]
+Type=simple
+User=codemonkeyxl
+Group=codemonkeyxl
+WorkingDirectory=/opt/mortal_agent
+
+# Activate venv and run bot
+ExecStart=/opt/mortal_agent/venv/bin/python /opt/mortal_agent/telegram_bot.py --config /opt/mortal_agent/config/config.yaml
+
+# Restart if crashed
+Restart=always
+RestartSec=10
+
+# Resource limits - keep it light
+MemoryMax=200M
+CPUQuota=20%
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=mortal-agent-telegram
+
+# Environment
+Environment="PYTHONUNBUFFERED=1"
+
+[Install]
+WantedBy=multi-user.target

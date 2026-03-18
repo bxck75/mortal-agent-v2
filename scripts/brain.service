@@ -1,0 +1,36 @@
+[Unit]
+Description=Mortal Agent - The Brain (llama.cpp Server)
+Documentation=https://github.com/your-repo/mortal-agent
+After=network.target
+
+# The Brain is IMMORTAL - it runs forever holding the model in RAM
+# The Body (agent.py) connects to it on each heartbeat
+
+[Service]
+Type=simple
+User=codemonkeyxl
+Group=codemonkeyxl
+WorkingDirectory=/opt/mortal_agent
+
+# Start the llama.cpp server with model preloaded
+# Model stays loaded in RAM - we pay the loading cost ONCE
+ExecStart=/usr/bin/python3 /opt/mortal_agent/scripts/llama_server.py --config /opt/mortal_agent/config/config.yaml
+
+# Restart if crashed - The Brain must be immortal
+Restart=always
+RestartSec=10
+
+# Resource limits for 8GB system
+MemoryMax=6G
+CPUQuota=80%
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=mortal-agent-brain
+
+# Environment
+Environment="PYTHONUNBUFFERED=1"
+
+[Install]
+WantedBy=multi-user.target

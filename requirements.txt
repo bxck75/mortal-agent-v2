@@ -1,0 +1,22 @@
+# ═══════════════════════════════════════════════════════════════════
+# MORTAL AGENT - Python Dependencies
+# ═══════════════════════════════════════════════════════════════════
+
+# Core - llama.cpp and agent framework
+llama-cpp-python>=0.2.0
+llama-cpp-agent>=0.2.0
+
+# Configuration
+pyyaml>=6.0
+
+# System utilities
+psutil>=5.9.0
+
+# HTTP (for connecting to llama.cpp server)
+requests>=2.28.0
+
+# Telegram bot (for remote control interface)
+python-telegram-bot>=20.0
+
+# Optional: for web search capability
+# beautifulsoup4>=4.12.0

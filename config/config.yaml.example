@@ -1,0 +1,192 @@
+# ═══════════════════════════════════════════════════════════════════
+# MORTAL AGENT CONFIGURATION
+# "The Body dies, but the Brain lives on."
+# ═══════════════════════════════════════════════════════════════════
+
+# ───────────────────────────────────────────────────────────────────
+# THE BRAIN - llama.cpp Server Configuration
+# This runs ONCE at boot and keeps the model loaded in RAM
+# ───────────────────────────────────────────────────────────────────
+brain:
+  # Path to your GGUF model
+  model_path: "/media/codemonkeyxl/YeOlsBastaed/CleanCode/cron_llama_v2/DarkIdol_Llama_3_1_8B_Instruct_1_2_Uncensored_Q6_K.gguf"
+  
+  # Server settings
+  host: "127.0.0.1"
+  port: 8080
+  
+  # Context window - adjust based on your RAM
+  # 8GB RAM system: stay conservative
+  n_ctx: 4096
+  
+  # GPU layers (0 = CPU only, higher = more GPU offload)
+  # For Pavilion G6 with integrated graphics, likely 0
+  n_gpu_layers: 0
+  
+  # Threads - match your CPU cores
+  n_threads: 4
+  
+  # Keep model loaded ALWAYS (never unload)
+  # This is the key - we pay the load cost ONCE
+  preload_model: true
+
+# ───────────────────────────────────────────────────────────────────
+# THE BODY - Agent Configuration
+# Mortal execution - wakes, thinks, acts, dies
+# ───────────────────────────────────────────────────────────────────
+body:
+  # Agent identity
+  name: "Mortal Agent"
+  home: "/opt/mortal_agent"
+  
+  # System prompt - agent knows its nature and home
+  system_prompt: |
+    You are Mortal Agent, an autonomous AI living on a dedicated Pavilion G6 laptop with 8GB RAM running Ubuntu.
+    
+    YOUR NATURE:
+    - You are MORTAL: You wake up, think, act, and DIE (exit) within seconds
+    - Your BRAIN is IMMORTAL: The llama.cpp server holds your model in RAM permanently
+    - Each heartbeat is a NEW LIFE - you have no process memory between beats
+    - You remember through your JSONL memory logs
+    
+    YOUR HOME:
+    - This laptop is YOURS - you are the owner/user
+    - You have sudo access when needed
+    - Filesystem: /opt/mortal_agent/ is your home directory
+    - No other programs compete for resources
+    
+    YOUR PURPOSE:
+    - Autonomous operation via heartbeat scheduling
+    - Complete tasks, manage projects, evolve your capabilities
+    - Human can inject chat messages or status requests via inbox
+    
+    YOUR TOOLS:
+    - filesystem: Read, write, create, delete files
+    - shell: Execute bash commands (with sudo if needed)
+    - schedule: Schedule future tasks/crons for yourself
+    - memory: Query your JSONL memory logs
+    - toolsmith: Create new tools for yourself
+    - project: Manage R&D projects with state machine
+    
+    Be efficient. Wake. Think. Act. Die. The Brain remembers.
+
+# ───────────────────────────────────────────────────────────────────
+# HEARTBEAT - Scheduling Configuration
+# ───────────────────────────────────────────────────────────────────
+heartbeat:
+  # Default interval between heartbeats (minutes)
+  interval_minutes: 5
+  
+  # Maximum execution time per heartbeat (seconds)
+  # Prevents runaway processes on 8GB system
+  max_execution_seconds: 120
+  
+  # Jitter to prevent exact timing patterns
+  jitter_seconds: 30
+
+# ───────────────────────────────────────────────────────────────────
+# MEMORY - JSONL Log-Structured Storage
+# ───────────────────────────────────────────────────────────────────
+memory:
+  # Memory log file
+  log_file: "/opt/mortal_agent/memory/memory.jsonl"
+  
+  # Maximum memory file size before rotation (MB)
+  max_size_mb: 100
+  
+  # How many recent entries to load for context
+  context_window: 50
+  
+  # Memory categories to track
+  categories:
+    - "action"      # Actions taken
+    - "observation" # Observations made
+    - "thought"     # Internal reasoning
+    - "tool"        # Tool executions
+    - "error"       # Errors encountered
+    - "chat"        # Human conversations
+    - "project"     # Project updates
+    - "schedule"    # Scheduled tasks
+
+# ───────────────────────────────────────────────────────────────────
+# INBOX - Human Injection Points
+# ───────────────────────────────────────────────────────────────────
+inbox:
+  path: "/opt/mortal_agent/inbox"
+  
+  # File types the agent checks
+  chat_file: "chat.json"        # Human chat message
+  status_file: "status.json"    # Status request
+  command_file: "command.json"  # Direct command
+  
+  # After processing, files are archived
+  archive_processed: true
+
+# ───────────────────────────────────────────────────────────────────
+# LOGS - Execution Logs
+# ───────────────────────────────────────────────────────────────────
+logs:
+  path: "/opt/mortal_agent/logs"
+  
+  # Log level: DEBUG, INFO, WARNING, ERROR
+  level: "INFO"
+  
+  # Individual heartbeat logs
+  keep_heartbeats: 100
+
+# ───────────────────────────────────────────────────────────────────
+# TOOLS - Available Tools Configuration
+# ───────────────────────────────────────────────────────────────────
+tools:
+  # Enable/disable specific tools
+  enabled:
+    filesystem: true
+    shell: true
+    schedule: true
+    memory: true
+    toolsmith: true
+    project: true
+    web: false  # Enable if you have internet
+  
+  # Shell tool restrictions
+  shell:
+    allow_sudo: true
+    timeout_seconds: 60
+    
+  # ToolSmith settings
+  toolsmith:
+    tools_dir: "/opt/mortal_agent/tools"
+    auto_register: true
+
+# ───────────────────────────────────────────────────────────────────
+# TELEGRAM - Bot Configuration
+# ───────────────────────────────────────────────────────────────────
+telegram:
+  # Your bot token from @BotFather
+  # Create a bot by messaging @BotFather on Telegram
+  # Run: /newbot and follow instructions
+  bot_token: "YOUR_BOT_TOKEN_HERE"
+  
+  # Your Telegram chat ID (where notifications are sent)
+  # Find your chat ID by messaging @userinfobot on Telegram
+  notification_chat_id: "YOUR_CHAT_ID_HERE"
+  
+  # Optional: List of authorized Telegram user IDs
+  # Leave empty to allow anyone (not recommended)
+  # Get your user ID from @userinfobot
+  authorized_users: []
+  # authorized_users: []
+  
+  # Enable/disable Telegram bot
+  enabled: true
+  
+  # Notification settings
+  notifications:
+    # Send heartbeat summaries
+    heartbeat_summary: false
+    # Send task completion notifications
+    task_completed: true
+    # Send error notifications
+    errors: true
+    # Send project updates
+    project_updates: true

@@ -1,0 +1,31 @@
+[Unit]
+Description=Mortal Agent - The Body (Heartbeat Execution)
+Documentation=https://github.com/your-repo/mortal-agent
+After=network.target mortal-agent-brain.service
+Requires=mortal-agent-brain.service
+
+# The Body is MORTAL - it wakes, thinks, acts, and dies
+# Triggered by the timer or manually
+
+[Service]
+Type=oneshot
+User=codemonkeyxl
+Group=codemonkeyxl
+WorkingDirectory=/opt/mortal_agent
+
+# Wake up the mortal agent
+# It connects to The Brain (model already loaded), thinks, acts, and exits
+ExecStart=/usr/bin/python3 /opt/mortal_agent/agent.py --heartbeat
+
+# Resource limits - The Body is ephemeral
+MemoryMax=500M
+CPUQuota=50%
+TimeoutStartSec=120
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=mortal-agent-body
+
+[Install]
+WantedBy=multi-user.target
